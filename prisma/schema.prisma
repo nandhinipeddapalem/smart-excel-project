@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Spreadsheet {
+  id        String   @id @default(cuid())
+  name      String
+  data      Json
+  meta      Json
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+  User      User     @relation(fields: [userId], references: [id])
+}
+
+model User {
+  id          String        @id
+  clerkUserId String        @unique
+  email       String        @unique
+  name        String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime @default(now())
+  Spreadsheet Spreadsheet[]
+}
